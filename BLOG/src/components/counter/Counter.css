@@ -1,0 +1,8 @@
+.counter {
+  width: 400px;
+  height: 150px;
+  margin: 150px auto;
+  box-shadow: 0px 0px 10px rgb(238, 45, 170);
+  text-align: center;
+  padding: 40px;
+}

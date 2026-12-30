@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <style>
+      .container {
+        height: 200px;
+        box-shadow: 0px 0px 10px salmon;
+        padding: 7px;
+        margin: 10px;
+      }
+      .container h3 {
+        color: red;
+      }
+    </style>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      function TechContainer(name) {
+        return (
+          <div class="container">
+            <h3>React</h3>
+            <p>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquid
+              minima obcaecati neque in ex dolor inventore repudiandae amet.
+              Labore at illum praesentium sed optio veritatis veniam
+              reprehenderit aspernatur ab ratione! Lorem ipsum dolor sit, amet
+              consectetur adipisicing elit. Aliquid minima obcaecati neque in ex
+              dolor inventore repudiandae amet. Labore at illum praesentium sed
+              optio veritatis veniam reprehenderit aspernatur ab ratione! Lorem
+              ipsum dolor sit, amet consectetur adipisicing elit. Aliquid minima
+              obcaecati neque in ex dolor inventore repudiandae amet. Labore at
+              illum praesentium sed optio veritatis veniam reprehenderit
+              aspernatur ab ratione!ipsum dolor sit, amet consectetur
+              adipisicing elit. Aliquid minima obcaecati neque in ex dolor
+              inventore repudiandae amet. Labore at illum praesentium sed optio
+              veritatis veniam reprehenderit aspernatur ab ratione!
+            </p>
+
+            <button>View Details</button>
+          </div>
+        );
+      }
+
+      function TechContainers() {
+        return (
+          <div>
+            <TechContainer />
+            <TechContainer />
+            <TechContainer />
+          </div>
+        );
+      }
+
+      ReactDOM.render(<TechContainers />, document.getElementById("root"));
+    </script>
+  </body>
+</html>

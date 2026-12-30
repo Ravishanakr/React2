@@ -1,0 +1,12 @@
+.ImgComp {
+  height: 350px;
+  width: 400px;
+  box-shadow: 0 0 10px orangered;
+  margin: 100px auto;
+  text-align: center;
+  padding: 10px;
+}
+
+.ImgComp button {
+  margin-right: 20px;
+}

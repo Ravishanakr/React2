@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <title>List in React</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  </head>
+  <body id="body">
+    <script>
+      var reactElement = React.createElement(
+        "div",
+        {},
+        React.createElement(
+          "div",
+          {},
+          React.createElement("div", {}, [
+            React.createElement("h2", {}, "React Element"),
+            React.createElement("p", {}, "React looks complex"),
+          ]),
+        ),
+      );
+
+      ReactDOM.render(reactElement, document.getElementById("body"));
+    </script>
+  </body>
+</html>
