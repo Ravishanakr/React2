@@ -1,0 +1,523 @@
+Class-01
+========
+What is React 
+->React Js is JavaScript Library
+->Library is a Collection of Predefined Functions or classes or Objects
+->React is Used to Build UI or components and arrange in proper way 
+->In React, a component is a reusable piece of UI. Think of components like building blocks: you create small pieces and combine them to build a complete webpage or app.
+->Component = reusable UI + logic
+->UI(User Interface) is a Collection of Components.
+
+->React is all about creating User Interfaces
+->ReactDOM,Redux,Axios,ReactRouter by using this Library's we can create Frontend Applications since we can not create Applications by Using React 
+
+
+class:02
+========
+->why react is used to create user interface
+
+->Creating UI (Button) is easy in HTML and we cannot re use the same logic
+->Creating UI in JS looks little complex and Here we can re use the logic
+
+->What is the purpose of React Js:
+
+->But in React Creating is Easy and Simple Like HTML
+->In React We can Reuse as UI Multiple Times
+
+class-03:
+=========
+->create simple button using React 
+
+1)create file
+2)add basic code of html 
+3)Add script tag inside the <body> Tag so that we can write react code
+4)Integrate React js with HTML code 
+->React will provide objects and functions that are present below link 
+https://legacy.reactjs.org/docs/cdn-links.ht -->Docs -->Cmd 
+5)create React Element
+   
+    var reactelement=React.createElement('tagName',{object},children);  -- React Element(similar to dom Element)
+	
+6)Add React Element inside the dom 
+ ->ReactDOM is a Library which is used to add React Elements inside the dom 
+ ->Integrate React DOM in HTML Document
+
+
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buton in React</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  </head>
+  <body id="body">
+    <script>
+  var reactElement = React.createElement("button",   { type: "a", style: { color: "red" } }, "React Button");   ({}--used to configure attributes)
+   ReactDOM.render(reactElement, document.getElementById("body"));
+    </script>
+  </body>
+</html>
+
+
+
+1. React Library
+================
+- This script loads the React core library.
+- It provides the functionality to create and manage React elements.
+- React.createElement() comes from this library.
+- React elements describe what should appear in the UI.
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+const element = React.createElement("button",{},"React Button");
+
+
+Here:
+- "button" → HTML element type.
+- {} → Props (properties).
+- "React Button" → Children (button text).
+
+->React creates the description of the UI, not the actual HTML DOM element.
+
+
+2. ReactDOM library
+===================
+-><script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+-- ReactDOM connects React with the browser's DOM.
+- It is responsible for rendering React elements into the actual HTML DOM.
+- It provides methods such as createRoot() and render().
+-- ReactDOM puts the element into the browser DOM.
+
+
+
+
+->creating UI in React is simple or complex?
+->React uses JSX, which makes creating UI relatively straightforward because you can write markup-like syntax directly inside JavaScript.
+->const element = <h1>Hello World</h1>;
+->This looks similar to HTML, but it is actually JSX.
+
+
+JSX
+====
+->JSX = JavaScript + XML-like syntax->JSX - Java Script and XML
+->It allows you to write: <h1>Hello</h1> inside JavaScript.Instead of writing:React.createElement("h1", null, "Hello");
+->JSX → React Element :const element = <h1>Hello World</h1>;
+->the browser doesn't directly understand above JSX.
+->JSX needs to be transformed into JavaScript that React can work with.
+->Traditionally, Babel performs this transformation.
+
+
+• JSX stands for JavaScript XML.
+• React developers use JSX to create UI elements.
+• JSX looks similar to HTML.
+• JSX is written inside JavaScript.
+• JSX is transformed into JavaScript that React can understand.
+• Babel is commonly used to transform JSX.
+• ReactDOM renders the resulting React elements into the HTML page.
+
+
+class 04
+========
+
+->There are two ways to create React Elements:
+
+Approach 1 — Without JSX
+-------------------------
+
+Developer -> React.createElement() -> React Element -> ReactDOM -> Browser DOM -> UI
+
+Approach 2 — With JSX
+---------------------
+Developer -> JSX -> Babel -> JSX Compiler -> JavaScript -> React Element -> ReactDOM -> Browser DOM -> UI
+
+React Element
+=============
+->A React Element is a JavaScript object that describes what the UI should look like.
+->A React Element is a lightweight JavaScript representation describing what should appear in the UI.
+
+Example:
+--------
+
+const element = React.createElement("h1",{},"Hello React");
+
+This creates a React Element representing:
+
+<h1>Hello React</h1>
+
+Important
+=========
+
+A React Element is NOT the actual DOM element.
+
+React Element → Description of UI
+DOM Element   → Actual element in browser
+
+JSX
+====
+->JSX stands for JavaScript XML.
+->JSX allows us to write HTML-like syntax inside JavaScript.
+->const element = <h1>Hello React</h1>;
+->JSX is easier and more readable than writing:
+
+Babel / JSX Compiler
+--------------------
+->Browsers do not directly understand JSX.
+->Therefore JSX needs to be transformed into JavaScript.
+-><h1>Hello React</h1>
+->Babel can transform JSX into JavaScript that React can use.
+
+
+
+Developer
+    ↓
+JSX
+<h1>Hello React</h1>
+    ↓
+Babel
+    ↓
+JavaScript
+React.createElement("h1", null, "Hello React")
+    ↓
+React
+    ↓
+ReactDOM
+    ↓
+Browser DOM
+    ↓
+UI
+
+
+
+JSX Element
+--------------
+const element = <h1>Hello</h1>;
+
+Babel transforms it conceptually into:
+----------------------------------------
+React.createElement("h1", null, "Hello React");
+
+This is a React Element — a description of the UI.
+
+DOM Element
+-----------
+After React renders it, the browser has an actual DOM node:
+
+Is a React Element a DOM element?
+---------------------------------
+No.
+
+React Element → Description
+DOM Element   → Actual browser node
+What is ReactDOM?
+
+->ReactDOM is the part of React that helps take the React UI description and put/update it in the browser's actual DOM.
+
+const element = React.createElement("h1", {}, "Hello");
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+
+root.render(element);
+
+Suppose your HTML has:
+=======================
+<div id="root"></div>
+
+And React has:const element = React.createElement("h1", {}, "Hello");
+->When you do:  root.render(element);
+
+
+React renders the element inside:
+==================================
+
+<div id="root">
+    <h1>Hello</h1>
+</div>
+->React Element describes what UI should be. ReactDOM helps React render that UI into the browser DOM.
+
+
+
+How to create H2 in JSX 
+=======================
+->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      var container = <button>Jsx Elements</button>;
+
+      //internally babel will convert JSX elements to React Elements and give it back to React DOM
+      ReactDOM.render(container, document.getElementById("root"));
+    </script>
+  </body>
+</html>
+
+
+create List 
+===========
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List in React</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  </head>
+  <body id="list">
+    <script>
+      var ol = React.createElement(
+        "ol",
+        {},       ------>({}--used to configure attributes)
+        React.createElement("li", {}, "MI"),
+        React.createElement("li", {}, "Vivo"),
+        React.createElement("li", {}, "Samsung"),
+        React.createElement("li", {}, "Iphone"),
+      );
+
+      ReactDOM.render(ol, document.getElementById("list"));
+    </script>
+  </body>
+</html>
+
+
+create Div
+===========
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <title>List in React</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  </head>
+  <body id="body">
+    <script>
+      var reactElement = React.createElement(
+        "div",
+        {},
+        React.createElement(
+          "div",
+          {},
+          React.createElement("div", {}, [
+            React.createElement("h2", {}, "React Element"),
+            React.createElement("p", {}, "React looks complex"),
+          ]),
+        ),
+      );
+
+      ReactDOM.render(reactElement, document.getElementById("body"));
+    </script>
+  </body>
+</html>
+  
+
+
+
+class-05
+========
+->How to add JavaScript Code inside the JSX element
+
+syntax:
+======= 
+
+-><jsx-element>{java script code}</jsx>
+-><jsx-element attribute={java script}></jsx-element>
+
+
+->How to create UI in inside JavaScript function 
+->create UI in React vs HTML vs JS difference ? 
+
+class-06
+========
+->In React ,When ever we want create any UI then, that UI we will always create a Javascript Function
+->Why we have to create UI inside JS function 
+->we can re use the UI
+->we can pass dynamic date to UI
+
+
+Functional Component in React
+=============================
+->it is a simple JavaScript Function whose name starts with Uppercase and which returns User Interface(JSX or React Elements)
+->React and angular follows component based architecture 
+
+There are 2 types of components 
+
+->Function component 
+->class component -->not recommended use 
+ 
+->component represent view on the screen or on the web page
+->React application is collection of components 
+
+
+
+class--07
+=========
+->Any function whose Name is started with Upper case and which returns JSX or Ui is called functional component
+
+->Any Component which we assigned to ReactDOM, that component is considered as Parent Component for 
+Entire Application     // ReactDOM.render(</App>,document.getElementById("root"))
+
+->Rendering ==calling 
+
+
+->Differences b/w Js function and React Functional Component 
+  -React Functional Component always starts with Uppercase 
+  ->Normal Js Functional there is no restriction 
+  
+  ->React Functional Component return JSX
+  ->Normal Js Functional can return any kind of values 
+  
+  ->RFC contains JSX code 
+  ->NJF does not contain any JSX code 
+  
+  
+
+Note
+=====
+->Using Attribute concept we can pass arguments to the if it is rendered in the element or 
+  Tag format 
+  
+Props
+=====
+->Props are properties/data passed to a React component.
+->React collects the props passed to a component into one props object.
+->Props are used to pass dynamic data or input to a component.
+->Props are mainly used to pass data from a parent component to a child component.
+->Props are read-only inside the child component. The child should not modify them.
+
+function Student(props) {
+  return <h2>Name: {props.name}</h2>;
+}
+
+function App() {
+  return (
+    <Student name="Ravi" />
+  );
+}
+
+Note:
+====
+->The first parameter of a functional component receives the props object.
+->This object contains all the props passed to that component.
+->Each prop is stored as a property of that object.
+
+class-08
+=========
+->
+
+
+
+
+
+class-09:
+=========
+Basic React Application 
+
+React Application with Vite
+----------------------------
+Vite is a development and build tool that helps us run a React application during development and create an optimized version of the application for production.
+
+Advantages of Vite
+
+1)Preconfigured Setup
+->Vite provides a basic React project structure with the required configuration already prepared.
+->We don't need to configure everything manually from the beginning.
+
+2)Easy Library Installation
+->It is easy to install and configure additional libraries.
+For example:
+React Router
+Axios
+React Query
+
+
+3)Development Server
+--------------------
+
+->Vite provides a development server to run the React application.
+->We can start the server using:
+
+npm run dev
+
+4)Application URL
+-----------------
+->After starting the development server, Vite provides a URL to access the application in the browser.
+http://localhost:5173
+
+5)Start and Stop Development Server
+----------------------------------
+
+npm run dev
+
+6)Production Build
+------------------
+->When the application is ready for deployment, Vite creates an optimized production version.
+npm run build
+->The optimized files are generally generated inside the dist folder.
+
+
+npm create vite@latest   Creates a new Vite project.
+npm install               Installs the project dependencies.
+npm run dev             Starts the development server.
+npm run build              Creates the production build.
+
+
+Create a basic React Application using vlite 
+============================================
+1)Create a folder in any Drive and open in the terminal
+2)Add the following command to create the react Application 
+    npm create vite@latest
+ 
+3)Give the name for the Project 
+4)Select the React Option 
+5)Change the Directory to the React Application  
+  cd <reactapp-name>
+6)Add the following command 
+       npm install 
+7)Open the React app in vs code 
+     code .
+8)open terminal and run the following command to run development server
+     npm run dev 
+ 
+
+class-10
+=========
+->Every Component should have their own file name
+->Component name should be same as a file name
+->All .jsx .js or .css files should be created inside src folder only
+
+
+
+->Class vs class Name in React
+->class is reserved word in JavaScript and React
+
+
+
+
+
+
+
